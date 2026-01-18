@@ -111,15 +111,40 @@
         from { transform: scale(0.5); opacity: 1; }
         to { transform: scale(2.5); opacity: 0; }
     }
+
+    /* Custom popup */
+    #popup {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 25px 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        z-index: 999;
+        font-size: 16px;
+    }
+
+    #popup button {
+        margin-top: 15px;
+        padding: 8px 20px;
+        border-radius: 20px;
+        border: none;
+        background: #e63946;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+    }
 </style>
 </head>
 
 <body>
 
 <div class="card">
-    <!-- HER PHOTO -->
     <img src="her.jpg" alt="My Love">
-
     <h1>💗 HI BABY 💗</h1>
     <p>
         you make my days brighter and my heart happier.<br>
@@ -132,65 +157,78 @@
     </div>
 </div>
 
+<!-- Popup -->
+<div id="popup">
+    YAYYYYYY!!! 💕 kita kits na lang sa feb 11. i love you 💖
+    <br>
+    <button onclick="closePopup()">deal</button>
+</div>
+
 <!-- Background Music -->
 <audio id="music" loop>
     <source src="chasing_cars.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-    const noBtn = document.getElementById("noBtn");
-    const music = document.getElementById("music");
+const noBtn = document.getElementById("noBtn");
+const music = document.getElementById("music");
+const popup = document.getElementById("popup");
 
-    // Runaway NO
-    noBtn.addEventListener("mouseover", moveNo);
-    noBtn.addEventListener("click", moveNo);
+// Runaway NO
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
 
-    function moveNo() {
+function moveNo() {
     const btnWidth = noBtn.offsetWidth;
     const btnHeight = noBtn.offsetHeight;
 
-    // Leave a 20px margin so it never touches screen edges
     const maxX = window.innerWidth - btnWidth - 20;
     const maxY = window.innerHeight - btnHeight - 20;
 
-    // Random position within the allowed area
-    const x = Math.random() * maxX + 10; // +10 for left margin
-    const y = Math.random() * maxY + 10; // +10 for top margin
+    const x = Math.random() * maxX + 10;
+    const y = Math.random() * maxY + 10;
 
-    noBtn.style.position = "fixed"; // important! relative to viewport
+    noBtn.style.position = "fixed";
     noBtn.style.left = x + "px";
     noBtn.style.top = y + "px";
-  }
+}
 
-    function sayYes() {
-        music.play();
-        alert("YAYYYYYY!!! 💕 kita kits na lang sa feb 11. i love you 💖");
+// Yes button function
+function sayYes() {
+    // Show custom popup first
+    popup.style.display = "block";
+    music.play();
 
-        for (let i = 0; i < 15; i++) {
-            createFirework();
-        }
-    }
+    // Fireworks
+    for (let i = 0; i < 15; i++) createFirework();
+}
 
-    function createFirework() {
-        const fw = document.createElement("div");
-        fw.className = "firework";
-        fw.style.left = Math.random() * window.innerWidth + "px";
-        fw.style.top = Math.random() * window.innerHeight + "px";
-        document.body.appendChild(fw);
-        setTimeout(() => fw.remove(), 1000);
-    }
+function closePopup() {
+    popup.style.display = "none";
+}
 
-    function createHeart() {
-        const heart = document.createElement("div");
-        heart.className = "heart";
-        heart.innerHTML = "💗";
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.fontSize = Math.random() * 20 + 15 + "px";
-        document.body.appendChild(heart);
-        setTimeout(() => heart.remove(), 6000);
-    }
+// Fireworks
+function createFirework() {
+    const fw = document.createElement("div");
+    fw.className = "firework";
+    fw.style.left = Math.random() * window.innerWidth + "px";
+    fw.style.top = Math.random() * window.innerHeight + "px";
+    document.body.appendChild(fw);
+    setTimeout(() => fw.remove(), 1000);
+}
 
-    setInterval(createHeart, 300);
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
 </script>
 
 </body>
